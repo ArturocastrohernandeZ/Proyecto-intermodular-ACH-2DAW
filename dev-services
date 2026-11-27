@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+case "${1:-}" in
+    start|Start)
+        docker compose up -d --build
+        ;;
+    stop|Stop)
+        docker compose stop
+        ;;
+    restart|Restart)
+        docker compose stop && docker compose up -d --build
+        ;;
+    *)
+        docker compose --help
+        ;;
+esac

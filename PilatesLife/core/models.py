@@ -72,21 +72,21 @@ class Actividad(models.Model):
         return self.nombre
 
 # UD3.3a: modelo SesionClase.
-class SesionClase(models.Model):  
-    
-    class Estado(models.TextChoices):
-        PROGRAMADA = "programada", "Programada"
-        CANCELADA = "cancelada", "Cancelada"
-        FINALIZADA = "finalizada", "Finalizada" 
-    
-    
+class SesionClase(models.Model):
     actividad = models.ForeignKey(Actividad, on_delete=models.PROTECT)
     profesor = models.ForeignKey(Profesor, on_delete=models.PROTECT)
     fecha_inicio = models.DateTimeField()
     fecha_fin = models.DateTimeField()
     aforo = models.PositiveIntegerField(validators=[MinValueValidator(1)])
     precio = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-    estado = models.CharField(max_length=10, choices=Estado.choices, default=Estado.PROGRAMADA)
+    # UD3.3a: estado de la sesión relacionado con el catálogo de common.
+    # Cambio del proyecto: sustituye las opciones definidas mediante choices.
+    # https://docs.djangoproject.com/en/5.2/ref/models/fields/#foreignkey
+    estado = models.ForeignKey(
+        "common.EstadoSesion",
+        on_delete=models.PROTECT,
+        default="programada",
+    )
 
     # UD3.3a: reglas de fechas, aforo y precio de la sesión.
     class Meta:
@@ -118,15 +118,17 @@ class SesionClase(models.Model):
 
 # UD3.3a: modelo Reserva.
 class Reserva(models.Model):
-
-    class Estado(models.TextChoices):
-        CONFIRMADA = "confirmada", "Confirmada"
-        CANCELADA = "cancelada", "Cancelada"
-    
     cliente = models.ForeignKey(Cliente, on_delete=models.PROTECT)
     sesion = models.ForeignKey(SesionClase, on_delete=models.PROTECT)
     fecha_creacion = models.DateTimeField(default=timezone.now)
-    estado = models.CharField(max_length=10, choices=Estado.choices, default=Estado.CONFIRMADA)
+    # UD3.3a: estado de la reserva relacionado con el catálogo de common.
+    # Cambio del proyecto: sustituye las opciones definidas mediante choices.
+    # https://docs.djangoproject.com/en/5.2/ref/models/fields/#foreignkey
+    estado = models.ForeignKey(
+        "common.EstadoReserva",
+        on_delete=models.PROTECT,
+        default="confirmada",
+    )
 
     # UD3.3c: una reserva confirmada por cliente y sesión.
     class Meta:
@@ -151,26 +153,28 @@ class Reserva(models.Model):
 
 # UD3.3a: modelo Notificacion.
 class Notificacion(models.Model):
-
-    class Canal(models.TextChoices):
-        CORREO = "correo","Correo"
-        TELEGRAM = "telegram", "Telegram"
-
-    class Estado(models.TextChoices):
-        PENDIENTE = "pendiente", "Pendiente"
-        ENVIADA = "enviada", "Enviada"
-        FALLIDA = "fallida", "Fallida"
-
-
-    
     cliente = models.ForeignKey(Cliente, on_delete=models.PROTECT)
     reserva = models.ForeignKey(Reserva, null=True, blank=True, on_delete=models.PROTECT)
     asunto = models.CharField(max_length=255)
     mensaje = models.TextField()
-    canal = models.CharField(max_length=8, choices=Canal.choices, default=Canal.CORREO)
+    # UD3.3a: canal de notificación relacionado con el catálogo de common.
+    # Cambio del proyecto: sustituye las opciones definidas mediante choices.
+    # https://docs.djangoproject.com/en/5.2/ref/models/fields/#foreignkey
+    canal = models.ForeignKey(
+        "common.CanalNotificacion",
+        on_delete=models.PROTECT,
+        default="correo",
+    )
     fecha_programada = models.DateTimeField(blank=True, null=True)
     fecha_envio = models.DateTimeField(blank=True, null=True)
-    estado = models.CharField(max_length=9, choices=Estado.choices, default=Estado.PENDIENTE)
+    # UD3.3a: estado de notificación relacionado con el catálogo de common.
+    # Cambio del proyecto: sustituye las opciones definidas mediante choices.
+    # https://docs.djangoproject.com/en/5.2/ref/models/fields/#foreignkey
+    estado = models.ForeignKey(
+        "common.EstadoNotificacion",
+        on_delete=models.PROTECT,
+        default="pendiente",
+    )
 
     # UD3.4e: nombres visibles del modelo.
     class Meta:

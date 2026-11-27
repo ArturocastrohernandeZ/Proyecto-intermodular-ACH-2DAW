@@ -1,0 +1,26 @@
+{% extends "common/base_intranet.html" %}
+
+{% block main_content %}
+<!-- UD4.2e: plantilla compartida de confirmación de borrado. -->
+<div class="container">
+
+    <!-- UD4.2e: título recibido por contexto. -->
+    <h2>{{ titulo }}</h2>
+
+    <!-- UD4.2e: formulario para confirmar la eliminación. -->
+    <form method="post">
+        {% csrf_token %}
+
+        <p>{{ mensaje_confirmación }} "{{ object }}"?</p>
+
+        {{ form }}
+
+        <input
+            type="submit"
+            value="Confirmar"
+            class="btn btn-danger"
+        >
+    </form>
+
+</div>
+{% endblock main_content %}

@@ -5,7 +5,7 @@ from .models import Profesor, Categoria, Actividad, SesionClase, Reserva, Notifi
 # UD3.4c: administración de profesores.
 @admin.register(Profesor)
 class ProfesorAdmin(admin.ModelAdmin):
-    list_display = ("nombre", "apellidos", "usuario", "especialidad")  # Columnas.
+    list_display = ("nombre", "apellidos", "usuario", "especialidad")  # Columnas. 4a
     list_filter = ("especialidad",)  # Filtro por especialidad.
     search_fields = ("nombre", "apellidos", "usuario__username")  # Búsqueda.
 

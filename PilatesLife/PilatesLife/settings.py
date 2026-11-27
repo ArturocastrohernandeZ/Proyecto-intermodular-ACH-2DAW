@@ -14,6 +14,8 @@ from pathlib import Path
 import os
 
 from django.core.management.utils import get_random_secret_key
+# UD4.4a: constantes para configurar las etiquetas de los mensajes.
+from django.contrib.messages import constants as messages
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -42,10 +44,14 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # UD4.4b
+    'crispy_forms',
+    'crispy_bootstrap5',
+
     # UD3.2f: aplicaciones del proyecto.
-    'common.apps.CommonConfig',
-    'core.apps.CoreConfig',
-    'billing.apps.BillingConfig',
+    'common',
+    'core',
+    'billing',
 ]
 
 MIDDLEWARE = [
@@ -138,3 +144,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
 
 MEDIA_URL = '/media/'
+# UD4.4a: presentación de los mensajes de error con Bootstrap.
+MESSAGE_TAGS = {
+    messages.ERROR: 'danger',
+}
+# UD4.4b: paquete de plantillas Bootstrap 
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"
