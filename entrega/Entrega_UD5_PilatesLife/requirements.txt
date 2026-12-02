@@ -1,0 +1,11 @@
+# UD3.2h: dependencias instaladas en la imagen de Docker.
+asgiref==3.12.1
+Django==5.2.18
+sqlparse==0.6.0
+tzdata==2026.5
+# UD4.4b
+django-crispy-forms==2.7
+crispy-bootstrap5==2026.9
+
+# 5.4a: dependencia de Allauth para la autenticación y recuperación de contraseñas.
+django-allauth==65.23.0

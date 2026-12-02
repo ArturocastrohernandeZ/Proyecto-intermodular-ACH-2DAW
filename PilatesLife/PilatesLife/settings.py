@@ -48,6 +48,12 @@ INSTALLED_APPS = [
     'crispy_forms',
     'crispy_bootstrap5',
 
+
+    # 5.4b: Activar Allauth y la gestión de cuentas de usuario.
+    'allauth',
+    'allauth.account',
+    # 5.1a: Registrar la aplicación usuarios.
+    'usuarios',
     # UD3.2f: aplicaciones del proyecto.
     'common',
     'core',
@@ -62,6 +68,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # 5.4c: Procesar las peticiones de cuentas mediante el middleware de Allauth.
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 ROOT_URLCONF = 'PilatesLife.urls'
@@ -113,6 +121,11 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+# 5.4d: Mantener el backend de Django e incorporar la autenticación de Allauth.
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
+]
 
 
 # Internationalization
@@ -151,3 +164,37 @@ MESSAGE_TAGS = {
 # UD4.4b: paquete de plantillas Bootstrap 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+# 5.1d: Utilizar MyUser como modelo de usuario del proyecto.
+AUTH_USER_MODEL = 'usuarios.MyUser'
+
+# 5.2b: Ir al panel después del login cuando no se haya indicado otro destino.
+LOGIN_REDIRECT_URL = '/panel/'
+
+# 5.2c: Volver a la ruta de login después de cerrar sesión.
+LOGOUT_REDIRECT_URL = 'login'
+
+# 5.3a: Indicar dónde iniciar sesión al intentar acceder a una vista protegida.
+LOGIN_URL = '/login/'
+
+# 5.4f: No utilizar nombres de usuario en Allauth.
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
+ACCOUNT_USERNAME_REQUIRED = False
+
+# 5.4f: Solicitar email en el registro y utilizarlo para iniciar sesión.
+ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_AUTHENTICATION_METHOD = 'email'
+
+
+# 5.5b: Enviar correos mediante el servidor SMTP de Gmail.
+# Fuente: https://medium.com/@travilabs/django-django-allauth-recovery-password-email-system-79be5a5721a8
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+# 5.5b: Autenticarse con la cuenta y su contraseña de aplicación.
+# Fuente adicional: https://support.google.com/accounts/answer/185833?hl=es
+EMAIL_HOST_USER = 'offmaquinas@gmail.com'
+EMAIL_HOST_PASSWORD = 'ysoh wuvg bwej rtbp'
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER

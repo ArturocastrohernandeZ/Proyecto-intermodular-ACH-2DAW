@@ -1,3 +1,6 @@
+# 5.3d: Importar el decorador de autenticación y su adaptador para métodos.
+from django.contrib.auth.decorators import login_required
+from django.utils.decorators import method_decorator
 from django.contrib.auth.mixins import PermissionRequiredMixin
 # UD4.2a: vistas genéricas para crear, actualizar y eliminar.
 from django.views.generic import DetailView, ListView, CreateView, UpdateView, DeleteView
@@ -30,6 +33,12 @@ from django.contrib.messages.views import SuccessMessageMixin
 # UD3.7a: muestra el detalle de una actividad.
 # UD4.2i: restaurar la vista de detalle durante la modificación de las listas.
 class ActividadDetailView(DetailView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Actividad
     template_name = "core/actividad_detail.html"
 
@@ -37,6 +46,12 @@ class ActividadDetailView(DetailView):
 # UD4.2i: 
 
 class ActividadListView(OrdenacionMixin, ListView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Actividad
     template_name = "core/actividad_list.html"
     # UD3.8b: muestra cinco actividades por página.
@@ -45,6 +60,12 @@ class ActividadListView(OrdenacionMixin, ListView):
 # UD3.7a: muestra la lista de categorías.
 # UD4.2i
 class CategoriaListView(OrdenacionMixin, ListView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Categoria
     template_name = "core/categoria_list.html"
     # UD3.8b: muestra cinco categorías por página.
@@ -53,6 +74,12 @@ class CategoriaListView(OrdenacionMixin, ListView):
 
 # UD3.7a: muestra el detalle de una categoría.
 class CategoriaDetailView(DetailView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Categoria
     template_name = "core/categoria_detail.html"
 
@@ -60,6 +87,12 @@ class CategoriaDetailView(DetailView):
 # UD3.7a: muestra la lista de profesores.
 # UD4.2i
 class ProfesorListView(OrdenacionMixin, ListView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Profesor
     template_name = "core/profesor_list.html"
     # UD3.8b: muestra cinco profesores por página.
@@ -68,6 +101,12 @@ class ProfesorListView(OrdenacionMixin, ListView):
 
 # UD3.7a: muestra el detalle de un profesor.
 class ProfesorDetailView(DetailView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Profesor
     template_name = "core/profesor_detail.html"
 
@@ -75,6 +114,12 @@ class ProfesorDetailView(DetailView):
 # UD3.7a: muestra la lista de sesiones de clase.
 # UD4.2i
 class SesionClaseListView(OrdenacionMixin, ListView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = SesionClase
     template_name = "core/sesionclase_list.html"
     # UD3.8b: muestra cinco sesiones por página.
@@ -82,6 +127,12 @@ class SesionClaseListView(OrdenacionMixin, ListView):
 
 # UD3.7a: muestra el detalle de una sesión de clase.
 class SesionClaseDetailView(DetailView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = SesionClase
     template_name = "core/sesionclase_detail.html"
 
@@ -89,6 +140,12 @@ class SesionClaseDetailView(DetailView):
 # UD3.7a: muestra las reservas a usuarios con permiso.
 # UD4.2i: incorporar la ordenación manteniendo el control de permisos.
 class ReservaListView(PermissionRequiredMixin, OrdenacionMixin, ListView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     permission_required = "core.view_reserva"
     raise_exception = True
     model = Reserva
@@ -99,6 +156,12 @@ class ReservaListView(PermissionRequiredMixin, OrdenacionMixin, ListView):
 
 # UD3.7a: muestra una reserva a usuarios con permiso.
 class ReservaDetailView(PermissionRequiredMixin, DetailView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     permission_required = "core.view_reserva"
     raise_exception = True
     model = Reserva
@@ -108,6 +171,12 @@ class ReservaDetailView(PermissionRequiredMixin, DetailView):
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al crear una actividad.
 class ActividadCreateView(SuccessMessageMixin, FormularioContextMixin, CreateView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Actividad
 
     # UD4.2c: títulos y ruta de borrado.
@@ -130,6 +199,12 @@ class ActividadCreateView(SuccessMessageMixin, FormularioContextMixin, CreateVie
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al actualizar una actividad.
 class ActividadUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Actividad
 
     # UD4.2c: títulos y ruta de borrado.
@@ -151,6 +226,12 @@ class ActividadUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateVie
 # UD4.2e: confirmación de borrado de actividades.
 # UD4.2f: gestión de dependencias al eliminar actividades.
 class ActividadDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Actividad
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('panel')
@@ -162,6 +243,12 @@ class ActividadDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteV
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al crear una categoría.
 class CategoriaCreateView(SuccessMessageMixin, FormularioContextMixin, CreateView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Categoria
 
     # UD4.2c: títulos y ruta de borrado.
@@ -183,6 +270,12 @@ class CategoriaCreateView(SuccessMessageMixin, FormularioContextMixin, CreateVie
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al actualizar una categoría.
 class CategoriaUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Categoria
 
     # UD4.2c: títulos y ruta de borrado.
@@ -204,6 +297,12 @@ class CategoriaUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateVie
 # UD4.2e: confirmación de borrado de categorías.
 # UD4.2f: gestión de dependencias al eliminar categorías.
 class CategoriaDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Categoria
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('panel')
@@ -215,6 +314,12 @@ class CategoriaDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteV
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al crear un profesor.
 class ProfesorCreateView(SuccessMessageMixin, FormularioContextMixin, CreateView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Profesor
 
     # UD4.2c: títulos y ruta de borrado.
@@ -236,6 +341,12 @@ class ProfesorCreateView(SuccessMessageMixin, FormularioContextMixin, CreateView
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al actualizar un profesor.
 class ProfesorUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Profesor
 
     # UD4.2c: títulos y ruta de borrado.
@@ -257,6 +368,12 @@ class ProfesorUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateView
 # UD4.2e: confirmación de borrado de profesores.
 # UD4.2f: gestión de dependencias al eliminar profesores.
 class ProfesorDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Profesor
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('panel')
@@ -268,6 +385,12 @@ class ProfesorDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteVi
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al crear una sesión de clase.
 class SesionClaseCreateView(SuccessMessageMixin, FormularioContextMixin, CreateView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = SesionClase
 
     # UD4.2c: títulos y ruta de borrado.
@@ -290,6 +413,12 @@ class SesionClaseCreateView(SuccessMessageMixin, FormularioContextMixin, CreateV
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al actualizar una sesión de clase.
 class SesionClaseUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = SesionClase
 
     # UD4.2c: títulos y ruta de borrado.
@@ -311,6 +440,12 @@ class SesionClaseUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateV
 # UD4.2e: confirmación de borrado de sesiones de clase.
 # UD4.2f: gestión de dependencias al eliminar sesiones.
 class SesionClaseDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = SesionClase
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('panel')
@@ -328,6 +463,12 @@ class ReservaCreateView(
     FormularioContextMixin,
     CreateView,
 ):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Reserva
 
     # UD4.2c: títulos y ruta de borrado.
@@ -356,6 +497,12 @@ class ReservaUpdateView(
     FormularioContextMixin,
     UpdateView,
 ):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Reserva
 
     # UD4.2c: títulos y ruta de borrado.
@@ -377,6 +524,12 @@ class ReservaUpdateView(
 # UD4.2e: confirmación de borrado de reservas.
 # UD4.2f: gestión de dependencias al eliminar reservas.
 class ReservaDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Reserva
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('panel')
@@ -392,6 +545,12 @@ class NotificacionCreateView(
     FormularioContextMixin,
     CreateView,
 ):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Notificacion
 
     # UD4.2c: títulos y ruta de borrado.
@@ -418,6 +577,12 @@ class NotificacionUpdateView(
     FormularioContextMixin,
     UpdateView,
 ):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Notificacion
 
     # UD4.2c: títulos y ruta de borrado.
@@ -439,6 +604,12 @@ class NotificacionUpdateView(
 # UD4.2e: confirmación de borrado de notificaciones.
 # UD4.2f: gestión de dependencias al eliminar notificaciones.
 class NotificacionDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteView):
+    # 5.3d: Exigir autenticación antes de atender esta vista de core.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
+
     model = Notificacion
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('panel')

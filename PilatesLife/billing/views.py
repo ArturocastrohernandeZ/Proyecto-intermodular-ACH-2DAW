@@ -17,13 +17,20 @@ from common.mixins import OrdenacionMixin
 from .forms import ClienteForm, FacturaForm, CobroForm
 # UD4.4a
 from django.contrib.messages.views import SuccessMessageMixin
-
+# 5.3c: Importar el decorador de autenticación y su adaptador para métodos.
+from django.contrib.auth.decorators import login_required
+from django.utils.decorators import method_decorator
 
 
 
 # UD3.8b: lista paginada de clientes.
 # UD4.2i.
 class ClienteListView(OrdenacionMixin, ListView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cliente
     template_name = "billing/cliente_list.html"
     paginate_by = 5
@@ -31,6 +38,11 @@ class ClienteListView(OrdenacionMixin, ListView):
 
 # UD3.8b: detalle enlazado desde la lista de clientes.
 class ClienteDetailView(DetailView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cliente
     template_name = "billing/cliente_detail.html"
 
@@ -38,6 +50,11 @@ class ClienteDetailView(DetailView):
 # UD3.8b: lista paginada de facturas.
 # UD4.2i:
 class FacturaListView(OrdenacionMixin, ListView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Factura
     template_name = "billing/factura_list.html"
     paginate_by = 5
@@ -45,12 +62,22 @@ class FacturaListView(OrdenacionMixin, ListView):
 
 # UD3.8b: detalle enlazado desde la lista de facturas.
 class FacturaDetailView(DetailView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Factura
     template_name = "billing/factura_detail.html"
 
 # UD3.8b: lista paginada de cobros.
 # UD4.2i: 
 class CobroListView(OrdenacionMixin, ListView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cobro
     template_name = "billing/cobro_list.html"
     paginate_by = 5
@@ -58,6 +85,11 @@ class CobroListView(OrdenacionMixin, ListView):
 
 # UD3.8b: detalle enlazado desde la lista de cobros.
 class CobroDetailView(DetailView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cobro
     template_name = "billing/cobro_detail.html"
 
@@ -65,6 +97,11 @@ class CobroDetailView(DetailView):
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito con la representación textual del cliente.
 class ClienteCreateView(SuccessMessageMixin, FormularioContextMixin, CreateView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cliente
 
     # UD4.3a: formulario de clientes.
@@ -91,6 +128,11 @@ class ClienteCreateView(SuccessMessageMixin, FormularioContextMixin, CreateView)
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito con la representación textual del cliente.
 class ClienteUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cliente
 
     # UD4.3a: formulario de clientes.
@@ -117,6 +159,11 @@ class ClienteUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateView)
 # UD4.2e: confirmación de borrado de clientes.
 # UD4.2f: gestión de dependencias al eliminar clientes.
 class ClienteDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cliente
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('cliente_list')
@@ -128,6 +175,11 @@ class ClienteDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteVie
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al crear una factura.
 class FacturaCreateView(SuccessMessageMixin, FormularioContextMixin, CreateView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Factura
 
     # UD4.3a: formulario de facturas.
@@ -154,6 +206,11 @@ class FacturaCreateView(SuccessMessageMixin, FormularioContextMixin, CreateView)
 # UD4.2d: contexto compartido del formulario.
 # UD4.4a: mensaje de éxito al actualizar una factura.
 class FacturaUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Factura
 
     # UD4.3a: formulario de facturas.
@@ -180,6 +237,11 @@ class FacturaUpdateView(SuccessMessageMixin, FormularioContextMixin, UpdateView)
 # UD4.2e: confirmación de borrado de facturas.
 # UD4.2f: gestión de dependencias al eliminar facturas.
 class FacturaDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Factura
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('factura_list')
@@ -196,6 +258,11 @@ class CobroCreateView(
     FormularioContextMixin,
     CreateView,
 ):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cobro
 
     # UD4.3a: formulario de cobros.
@@ -227,6 +294,11 @@ class CobroUpdateView(
     FormularioContextMixin,
     UpdateView,
 ):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cobro
 
     # UD4.3a: formulario de cobros.
@@ -253,6 +325,11 @@ class CobroUpdateView(
 # UD4.2e: confirmación de borrado de cobros.
 # UD4.2f: gestión de dependencias al eliminar cobros.
 class CobroDeleteView(DependenciasBorradoMixin, BorradoContextMixin, DeleteView):
+    # 5.3c: Exigir autenticación antes de atender esta vista de facturación.
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        # Continuar con la vista cuando el usuario está autenticado.
+        return super().dispatch(request, *args, **kwargs)
     model = Cobro
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('cobro_list')

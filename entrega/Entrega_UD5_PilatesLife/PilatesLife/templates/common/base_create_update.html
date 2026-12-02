@@ -1,0 +1,42 @@
+{% extends "common/base_intranet.html" %}
+<!-- UD4.4b -->
+{% load crispy_forms_tags %}
+{% block main_content %}
+<!-- UD4.2c: plantilla compartida de creación y actualización. -->
+<div class="container">
+
+    <!-- UD4.2c: título según la operación realizada. -->
+    <h2>
+        {% if object %}
+            {{ titulo_actualizacion }}
+        {% else %}
+            {{ titulo_creacion }}
+        {% endif %}
+    </h2>
+
+    <!-- UD4.2c: formulario generado por la vista. -->
+    <!-- UD4.4b -->
+    <form method="post" enctype="multipart/form-data" novalidate>
+        <!-- UD4.4b: representar el formulario mediante crispy, incluyendo CSRF. -->
+        {% crispy form %}
+
+        <input
+            type="submit"
+            class="btn btn-success"
+            value="{{ object|yesno:'Actualizar,Crear' }}"
+        >
+    </form>
+
+    <!-- UD4.2c: enlace de borrado disponible en actualización. https://docs.djangoproject.com/en/5.2/ref/templates/builtins/#url-->
+    {% if object %}
+        <a
+            class="btn btn-danger"
+            role="button"
+            href="{% url url_borrado object.id %}"
+        >
+            Eliminar
+        </a>
+    {% endif %}
+
+</div>
+{% endblock main_content %}

@@ -1,0 +1,33 @@
+{% extends "common/base_website.html" %}
+
+{% block content %}
+    {# 5.2b: Mostrar el título enviado desde LoginFormView. #}
+    <h1>{{ title }}</h1>
+
+    {# 5.2b: Avisar cuando el formulario contiene errores. #}
+    {% if form.errors %}
+        <p>No se ha podido iniciar sesión. Revisa el email y la contraseña.</p>
+    {% endif %}
+
+    {# 5.2b: Enviar las credenciales a la ruta de login mediante POST. #}
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        {# 5.2b: Mostrar el campo identificador del formulario de Django. #}
+        <p>
+            {{ form.username.label_tag }}
+            {{ form.username }}
+        </p>
+
+        {# 5.2b: Mostrar el campo de contraseña del formulario. #}
+        <p>
+            {{ form.password.label_tag }}
+            {{ form.password }}
+        </p>
+
+        {# 5.2b: Conservar el destino recibido en la variable next. #}
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <input type="submit" value="Iniciar sesión">
+    </form>
+{% endblock content %}

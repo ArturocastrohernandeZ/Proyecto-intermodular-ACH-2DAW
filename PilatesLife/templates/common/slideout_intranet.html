@@ -59,7 +59,18 @@
           </li>
           {% endif %}
           <hr>
+          {# 5.2c: Mostrar el botón solo cuando el usuario tiene sesión iniciada. #}
+          {% if user.is_authenticated %}
+          <li>
+            {# 5.2c: Enviar una petición POST a la ruta de cierre de sesión. #}
+            <form method="post" action="{% url 'logout' %}">
+              {# 5.2c: Incorporar la protección CSRF al formulario. #}
+              {% csrf_token %}
 
+              <input type="submit" value="Cerrar sesión">
+            </form>
+          </li>
+{% endif %}
         </ul>
       </div>
     </nav>

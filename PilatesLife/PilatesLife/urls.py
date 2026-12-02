@@ -22,6 +22,10 @@ from billing import views as billing_views
 from common import views as common_views
 # UD4.2b: vistas de core utilizadas por las nuevas rutas.
 from core import views as core_views
+# 5.2b: Importar la vista del formulario de inicio de sesión.
+from usuarios.views import LoginFormView
+# 5.2c: Importar la vista de cierre de sesión de Django.
+from django.contrib.auth.views import LogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -81,6 +85,14 @@ urlpatterns = [
     path('clases/notificaciones/<int:pk>/update/', core_views.NotificacionUpdateView.as_view(), name='notificacion_update'),
     path('clases/notificaciones/<int:pk>/delete/', core_views.NotificacionDeleteView.as_view(), name='notificacion_delete'),
 
+    # 5.2b: Mostrar y procesar el login mediante una vista basada en clase.
+    path('login/', LoginFormView.as_view(), name='login'),
+
+    # 5.2c: Cerrar la sesión cuando se reciba una petición POST.
+    path('logout/', LogoutView.as_view(), name='logout'),
+
+    # 5.4e: Incorporar las rutas de autenticación y recuperación de Allauth.
+    path('accounts/', include('allauth.urls')),
 ]
 
 # UD3.2e: servir archivos multimedia durante el desarrollo.
